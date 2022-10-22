@@ -62,7 +62,7 @@ Of course, you should only do this in the developemt environment. Don't do this 
 
 We've known that the runtime resource pack includes both client resources and server data. If you launch a dedicated server, any client resources except language file is useless. Also, if you make it generate resources each time loading resources, you may specify the type of the resource to generate — when Minecraft finishes initialization or you press `F3+T`, only client resource is readed, and you only need to generate client resources. When you enter world, start a server, or run `/reload`, you only need to generate server data. Therefore, you need to use conditional resource.
 
-`RRPCallbackConditional` is an interface similar to `RRPCallback`. On each loading of resource, a parameter that stands for the resource type is also passed into. You can control which to generate according to this parameter. For example:
+`SidedRRPCallback` (or `RRPCallbackConditional` previously, renamed for compatibility to ARRP main) is an interface similar to `RRPCallback`. On each loading of resource, a parameter that stands for the resource type is also passed into. You can control which to generate according to this parameter. For example:
 
 ```java
 public class TestBRRP extends ModInitializer {
@@ -78,7 +78,7 @@ public class TestBRRP extends ModInitializer {
 
   @Override
   public void onInitialize() {
-    RRPCallbackConditional.BEFORE_VANILLA.register((t, b) -> {
+    SidedRRPCallback.BEFORE_VANILLA.register((t, b) -> {
       PACK.clearResources();
       if (type == ResourceType.CLIENT_RESOURCES) generateClientResources();
       else if (type == ResourceType.SERVER_DATA) generateServerData();
